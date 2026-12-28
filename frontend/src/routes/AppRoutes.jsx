@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router";
 import AppLayout from "../layouts/AppLayout";
 import AuthLayout from "../layouts/AuthLayout";
@@ -17,24 +18,25 @@ import CoursePayment from "../pages/CoursePayment";
 import OfflineScreen from "../components/OfflineScreen";
 import useOnlineStatus from "../hooks/useOnlineStatus";
 
-import AdminLayout from "../admin/layout/AdminLayout";
-import Dashboard from "../admin/pages/AdminDashboard";
-import Users from "../admin/pages/Users";
-import Teams from "../admin/pages/Teams";
-import Students from "../admin/pages/AdminStudents";
-import AdminCourses from "../admin/pages/AdminCourses";
-import AdminCourseForm from "../admin/pages/AdminCourseForm";
-import Quizzes from "../admin/pages/Quizzes";
-import QuizForm from "../admin/pages/QuizForm";
-import Coupons from "../admin/pages/Coupons";
-import CouponForm from "../admin/pages/CouponForm";
-import Questions from "../admin/pages/Questions";
-import Enquiries from "../admin/pages/Enquiries";
-import Schools from "../admin/pages/Schools";
-import SchoolForm from "../admin/pages/SchoolForm";
-import SchoolDetails from "../admin/pages/SchoolDetails";
-import Categories from "../admin/pages/Categories";
-import QuestionPapers from "../admin/pages/QuestionPapers";
+// Visitors never open the admin area, so it loads only when needed.
+const AdminLayout = lazy(() => import("../admin/layout/AdminLayout"));
+const Dashboard = lazy(() => import("../admin/pages/AdminDashboard"));
+const Users = lazy(() => import("../admin/pages/Users"));
+const Teams = lazy(() => import("../admin/pages/Teams"));
+const Students = lazy(() => import("../admin/pages/AdminStudents"));
+const AdminCourses = lazy(() => import("../admin/pages/AdminCourses"));
+const AdminCourseForm = lazy(() => import("../admin/pages/AdminCourseForm"));
+const Quizzes = lazy(() => import("../admin/pages/Quizzes"));
+const QuizForm = lazy(() => import("../admin/pages/QuizForm"));
+const Coupons = lazy(() => import("../admin/pages/Coupons"));
+const CouponForm = lazy(() => import("../admin/pages/CouponForm"));
+const Questions = lazy(() => import("../admin/pages/Questions"));
+const Enquiries = lazy(() => import("../admin/pages/Enquiries"));
+const Schools = lazy(() => import("../admin/pages/Schools"));
+const SchoolForm = lazy(() => import("../admin/pages/SchoolForm"));
+const SchoolDetails = lazy(() => import("../admin/pages/SchoolDetails"));
+const Categories = lazy(() => import("../admin/pages/Categories"));
+const QuestionPapers = lazy(() => import("../admin/pages/QuestionPapers"));
 
 function AppRoutes() {
   const isOnline = useOnlineStatus();
@@ -44,6 +46,7 @@ function AppRoutes() {
   }
 
   return (
+    <Suspense fallback={<p className="p-8 text-muted">Loading…</p>}>
     <Routes>
       <Route path="/" element={<AppLayout />}>
         <Route index element={<Home />} />
@@ -96,6 +99,7 @@ function AppRoutes() {
         </Route>
       </Route>
     </Routes>
+    </Suspense>
   );
 }
 

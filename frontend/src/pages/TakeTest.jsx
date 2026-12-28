@@ -207,7 +207,7 @@ function TakeTest() {
 
   if (checkingAuth || loading) {
     return (
-      <section className="bg-white pb-14 pt-32 sm:pt-36">
+      <section className="bg-white pb-14 pt-10 sm:pt-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm text-slate-500">
             {checkingAuth ? "Checking access..." : "Loading test..."}
@@ -219,7 +219,7 @@ function TakeTest() {
 
   if (error && !test) {
     return (
-      <section className="bg-white pb-14 pt-32 sm:pt-36">
+      <section className="bg-white pb-14 pt-10 sm:pt-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
@@ -238,7 +238,7 @@ function TakeTest() {
 
   if (!test) {
     return (
-      <section className="bg-white pb-14 pt-32 sm:pt-36">
+      <section className="bg-white pb-14 pt-10 sm:pt-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-8 text-sm text-slate-600">
             Test not found.
@@ -249,27 +249,27 @@ function TakeTest() {
   }
 
   return (
-    <section className="bg-white pb-14 pt-32 sm:pt-36">
+    <section className="bg-white pb-14 pt-10 sm:pt-14">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-wrap items-start justify-between gap-4 rounded-[24px] border border-slate-200 bg-white px-6 py-6">
+        <div className="mb-8 flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white px-6 py-6">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-700">
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">
                 {test.examType || "Test"}
               </span>
 
-              <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-500">
                 {test.status || "Active"}
               </span>
 
               {test.school?.name && (
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-500">
                   {test.school.name}
                 </span>
               )}
             </div>
 
-            <h1 className="mt-4 text-3xl font-bold text-slate-900">
+            <h1 className="mt-4 text-3xl font-semibold text-slate-900">
               {test.title}
             </h1>
 
@@ -279,9 +279,9 @@ function TakeTest() {
             </p>
           </div>
 
-          <div className="grid min-w-[240px] gap-3 sm:grid-cols-2">
+          <div className="grid w-full grid-cols-2 gap-3 sm:w-auto sm:min-w-[260px]">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Time Left
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -290,7 +290,7 @@ function TakeTest() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Answered
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -307,12 +307,12 @@ function TakeTest() {
         )}
 
         {questions.length === 0 ? (
-          <div className="rounded-[24px] border border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-sm text-slate-500">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-sm text-slate-500">
             No questions are available for this test yet.
           </div>
         ) : (
           <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-            <aside className="rounded-[24px] border border-slate-200 bg-white p-5">
+            <aside className="rounded-2xl border border-slate-200 bg-white p-5">
               <p className="text-sm font-semibold text-slate-900">Questions</p>
 
               <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-6 lg:grid-cols-4">
@@ -340,36 +340,37 @@ function TakeTest() {
               </div>
             </aside>
 
-            <div className="rounded-[24px] border border-slate-200 bg-white p-6 sm:p-8">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm font-medium text-slate-500">
                   Question {currentIndex + 1} of {questions.length}
+                  <span className="ml-3 font-semibold text-print tabular-nums lg:hidden">{formatTime(timeLeft)} left</span>
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2">
                   {currentQuestion?.category && (
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-500">
                       {currentQuestion.category}
                     </span>
                   )}
 
                   {currentQuestion?.difficulty && (
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-500">
                       {currentQuestion.difficulty}
                     </span>
                   )}
 
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                    {currentQuestion?.marks ?? 0} marks
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-500">
+                    {currentQuestion?.marks ?? 0} {currentQuestion?.marks === 1 ? "mark" : "marks"}
                   </span>
 
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                    {currentQuestion?.duration ?? 0} mins
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-500">
+                    {currentQuestion?.duration ?? 0} min
                   </span>
                 </div>
               </div>
 
-              <h2 className="mt-5 text-xl font-bold leading-8 text-slate-900">
+              <h2 className="mt-5 text-xl font-semibold leading-8 text-slate-900">
                 {currentQuestion?.questionText}
               </h2>
 
@@ -386,23 +387,23 @@ function TakeTest() {
                       onClick={() =>
                         handleOptionSelect(currentQuestion._id, optionKey)
                       }
-                      className={`flex w-full items-start gap-3 rounded-2xl border px-4 py-4 text-left transition ${
+                      className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-4 text-left transition ${
                         isSelected
-                          ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                          ? "border-ink bg-sheet text-ink"
+                          : "border-slate-200 bg-white text-ink hover:bg-sheet"
                       }`}
                     >
                       <span
-                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-semibold ${
                           isSelected
-                            ? "bg-white text-slate-900"
-                            : "bg-slate-100 text-slate-600"
+                            ? "border-ink bg-ink text-white"
+                            : "border-print text-print"
                         }`}
                       >
                         {optionKey}
                       </span>
 
-                      <span className="text-sm leading-6">{optionText}</span>
+                      <span className="font-medium">{optionText}</span>
                     </button>
                   );
                 })}

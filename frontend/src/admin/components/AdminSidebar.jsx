@@ -2,8 +2,8 @@ import { NavLink } from "react-router";
 
 const linkBase =
   "flex items-center rounded-xl px-4 py-3 text-sm font-medium transition";
-const activeClass = "bg-[#46637f] text-white shadow-sm";
-const inactiveClass = "text-[#5f6b76] hover:bg-[#eef3f6] hover:text-[#1f2937]";
+const activeClass = "bg-[#1b1f52] text-white shadow-sm";
+const inactiveClass = "text-[#5a5c7d] hover:bg-[#fdeef3] hover:text-[#1b1f52]";
 
 function AdminSidebar() {
   // const navItems = [
@@ -35,10 +35,10 @@ function AdminSidebar() {
 ];
 
   return (
-    <aside className="hidden h-screen w-[270px] shrink-0 border-r border-[#d8e0e7] bg-white lg:flex lg:flex-col lg:sticky lg:top-0">
-      <div className="border-b border-[#d8e0e7] px-6 py-6">
-        <h2 className="text-2xl font-bold text-[#1f2937]">XYZ Admin</h2>
-        <p className="mt-1 text-sm text-[#5f6b76]">
+    <aside className="hidden h-screen w-[270px] shrink-0 border-r border-[#e3e1ec] bg-white lg:flex lg:flex-col lg:sticky lg:top-0">
+      <div className="border-b border-[#e3e1ec] px-6 py-6">
+        <h2 className="text-2xl font-bold text-[#1b1f52]">XYZ Admin</h2>
+        <p className="mt-1 text-sm text-[#5a5c7d]">
           Institute management panel
         </p>
       </div>
@@ -57,10 +57,10 @@ function AdminSidebar() {
         ))}
       </nav>
 
-      <div className="border-t border-[#d8e0e7] p-4">
+      <div className="border-t border-[#e3e1ec] p-4">
         <NavLink
           to="/"
-          className="flex items-center rounded-xl px-4 py-3 text-sm font-medium text-[#5f6b76] transition hover:bg-[#eef3f6] hover:text-[#1f2937]"
+          className="flex items-center rounded-xl px-4 py-3 text-sm font-medium text-[#5a5c7d] transition hover:bg-[#fdeef3] hover:text-[#1b1f52]"
         >
           Back to Website
         </NavLink>

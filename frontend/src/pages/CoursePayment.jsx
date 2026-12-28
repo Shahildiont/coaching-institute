@@ -80,7 +80,7 @@ function CoursePayment() {
 
   if (loading) {
     return (
-      <section className="bg-white pt-32 pb-14 sm:pt-36">
+      <section className="bg-white pt-10 pb-14 sm:pt-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm text-slate-500">Loading payment page...</p>
         </div>
@@ -90,25 +90,30 @@ function CoursePayment() {
 
   if (error || !course) {
     return (
-      <section className="bg-white pt-32 pb-14 sm:pt-36">
+      <section className="bg-white pt-10 pb-14 sm:pt-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
             {error || "Course not found"}
           </div>
+          {!localStorage.getItem("token") && (
+            <Link to="/login" state={{ from: `/courses/${id}/payment` }} className="btn mt-5">
+              Log in to continue
+            </Link>
+          )}
         </div>
       </section>
     );
   }
 
   return (
-    <section className="bg-white pt-32 pb-14 sm:pt-36">
+    <section className="bg-white pt-10 pb-14 sm:pt-14">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:px-8">
-        <div className="rounded-[24px] border border-slate-200 bg-white p-6 sm:p-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <p className="text-sm font-medium text-slate-400">
             Course Checkout
           </p>
 
-          <h1 className="mt-4 text-3xl font-bold text-slate-900">
+          <h1 className="mt-4 text-3xl font-semibold text-slate-900">
             {course.title}
           </h1>
 
@@ -118,7 +123,7 @@ function CoursePayment() {
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Category
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -127,7 +132,7 @@ function CoursePayment() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Mode
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -136,7 +141,7 @@ function CoursePayment() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Duration
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -145,7 +150,7 @@ function CoursePayment() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Course Fee
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -154,8 +159,8 @@ function CoursePayment() {
             </div>
           </div>
 
-          <div className="mt-8 rounded-[24px] border border-slate-200 bg-slate-50 p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+          <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+            <p className="text-sm font-medium text-slate-400">
               Your Earned Coupons
             </p>
 
@@ -185,7 +190,7 @@ function CoursePayment() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-3">
-                        <h2 className="text-base font-bold text-slate-900">
+                        <h2 className="text-base font-semibold text-slate-900">
                           {coupon.title}
                         </h2>
                         <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
@@ -242,8 +247,8 @@ function CoursePayment() {
           </div>
         </div>
 
-        <aside className="rounded-[24px] border border-slate-200 bg-white p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-slate-900">Order Summary</h2>
+        <aside className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 className="text-xl font-semibold text-slate-900">Order Summary</h2>
 
           <div className="mt-6 space-y-4">
             <div className="flex items-center justify-between gap-4 text-sm text-slate-600">
@@ -265,7 +270,7 @@ function CoursePayment() {
                 <span className="text-base font-semibold text-slate-900">
                   Final amount
                 </span>
-                <span className="text-2xl font-bold text-slate-900">
+                <span className="text-2xl font-semibold text-slate-900">
                   ₹{pricing?.finalPrice ?? course.price ?? 0}
                 </span>
               </div>
@@ -274,10 +279,10 @@ function CoursePayment() {
 
           {appliedCoupon && (
             <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-700">
+              <p className="text-sm font-medium text-emerald-700">
                 Applied Coupon
               </p>
-              <p className="mt-2 text-base font-bold text-slate-900">
+              <p className="mt-2 text-base font-semibold text-slate-900">
                 {appliedCoupon.title}
               </p>
               <p className="mt-1 text-sm text-slate-600">
@@ -286,12 +291,12 @@ function CoursePayment() {
             </div>
           )}
 
-          <button
-            type="button"
-            className="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
-          >
-            Proceed to Pay
-          </button>
+          <p className="mt-8 text-sm text-slate-600">
+            Online payment is not open yet. Send us a message to join this course.
+          </p>
+          <Link to="/enquire" state={{ course: course.title }} className="btn mt-3 w-full">
+            Message us to join
+          </Link>
         </aside>
       </div>
     </section>

@@ -220,7 +220,7 @@ function Teams() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-[#d8e0e7] bg-white p-6 text-[#5f6b76]">
+      <div className="rounded-2xl border border-[#e3e1ec] bg-white p-6 text-[#5a5c7d]">
         Loading teams...
       </div>
     );
@@ -228,11 +228,11 @@ function Teams() {
 
   return (
     <section className="space-y-6">
-      <div className="rounded-2xl border border-[#d8e0e7] bg-white p-6 shadow-sm">
-        <div className="flex flex-col gap-3 border-b border-[#eef3f6] pb-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="rounded-2xl border border-[#e3e1ec] bg-white p-6 shadow-sm">
+        <div className="flex flex-col gap-3 border-b border-[#fdeef3] pb-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-[#1f2937]">Teams</h2>
-            <p className="mt-1 text-sm text-[#5f6b76]">
+            <h2 className="text-2xl font-bold text-[#1b1f52]">Teams</h2>
+            <p className="mt-1 text-sm text-[#5a5c7d]">
               Create teams step by step and assign staff members easily.
             </p>
           </div>
@@ -241,7 +241,7 @@ function Teams() {
             <button
               type="button"
               onClick={resetForm}
-              className="rounded-xl border border-[#d8e0e7] px-4 py-2 text-sm font-medium text-[#1f2937] transition hover:bg-[#f5f8fa]"
+              className="rounded-xl border border-[#e3e1ec] px-4 py-2 text-sm font-medium text-[#1b1f52] transition hover:bg-[#f8f7fb]"
             >
               Cancel Edit
             </button>
@@ -259,10 +259,10 @@ function Teams() {
                   <div
                     className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${
                       isCompleted
-                        ? "bg-[#46637f] text-white"
+                        ? "bg-[#1b1f52] text-white"
                         : isActive
-                        ? "border-2 border-[#46637f] bg-[#eef3f6] text-[#46637f]"
-                        : "border border-[#d8e0e7] bg-white text-[#5f6b76]"
+                        ? "border-2 border-[#1b1f52] bg-[#fdeef3] text-[#1b1f52]"
+                        : "border border-[#e3e1ec] bg-white text-[#5a5c7d]"
                     }`}
                   >
                     {index + 1}
@@ -271,8 +271,8 @@ function Teams() {
                   <p
                     className={`text-sm font-semibold ${
                       isActive || isCompleted
-                        ? "text-[#1f2937]"
-                        : "text-[#5f6b76]"
+                        ? "text-[#1b1f52]"
+                        : "text-[#5a5c7d]"
                     }`}
                   >
                     {step}
@@ -280,7 +280,7 @@ function Teams() {
                 </div>
 
                 {index < steps.length - 1 ? (
-                  <div className="mx-3 hidden h-[2px] flex-1 bg-[#d8e0e7] lg:block" />
+                  <div className="mx-3 hidden h-[2px] flex-1 bg-[#e3e1ec] lg:block" />
                 ) : null}
               </div>
             );
@@ -297,7 +297,7 @@ function Teams() {
           {currentStep === 0 && (
             <div className="grid gap-4 lg:grid-cols-2">
               <div className="lg:col-span-2">
-                <label className="mb-2 block text-sm font-medium text-[#1f2937]">
+                <label className="mb-2 block text-sm font-medium text-[#1b1f52]">
                   Team Name
                 </label>
                 <input
@@ -306,12 +306,12 @@ function Teams() {
                   value={form.name}
                   onChange={handleInputChange}
                   placeholder="Enter team name"
-                  className="w-full rounded-xl border border-[#d8e0e7] px-4 py-3 text-sm text-[#1f2937] outline-none transition focus:border-[#46637f]"
+                  className="w-full rounded-xl border border-[#e3e1ec] px-4 py-3 text-sm text-[#1b1f52] outline-none transition focus:border-[#1b1f52]"
                 />
               </div>
 
               <div className="lg:col-span-2">
-                <label className="mb-2 block text-sm font-medium text-[#1f2937]">
+                <label className="mb-2 block text-sm font-medium text-[#1b1f52]">
                   Description
                 </label>
                 <textarea
@@ -320,19 +320,19 @@ function Teams() {
                   onChange={handleInputChange}
                   rows="4"
                   placeholder="Enter team description"
-                  className="w-full rounded-xl border border-[#d8e0e7] px-4 py-3 text-sm text-[#1f2937] outline-none transition focus:border-[#46637f]"
+                  className="w-full rounded-xl border border-[#e3e1ec] px-4 py-3 text-sm text-[#1b1f52] outline-none transition focus:border-[#1b1f52]"
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-[#1f2937]">
+                <label className="mb-2 block text-sm font-medium text-[#1b1f52]">
                   Status
                 </label>
                 <select
                   name="status"
                   value={form.status}
                   onChange={handleInputChange}
-                  className="w-full rounded-xl border border-[#d8e0e7] px-4 py-3 text-sm text-[#1f2937] outline-none transition focus:border-[#46637f]"
+                  className="w-full rounded-xl border border-[#e3e1ec] px-4 py-3 text-sm text-[#1b1f52] outline-none transition focus:border-[#1b1f52]"
                 >
                   <option value="active">Active</option>
                   <option value="inactive">Inactive</option>
@@ -345,10 +345,10 @@ function Teams() {
             <div className="space-y-5">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                  <h3 className="text-lg font-semibold text-[#1f2937]">
+                  <h3 className="text-lg font-semibold text-[#1b1f52]">
                     Select Staffs
                   </h3>
-                  <p className="mt-1 text-sm text-[#5f6b76]">
+                  <p className="mt-1 text-sm text-[#5a5c7d]">
                     Search and choose staff members for this team.
                   </p>
                 </div>
@@ -358,13 +358,13 @@ function Teams() {
                   placeholder="Search staff by name or email"
                   value={staffSearch}
                   onChange={(e) => setStaffSearch(e.target.value)}
-                  className="w-full rounded-xl border border-[#d8e0e7] px-4 py-3 text-sm text-[#1f2937] outline-none transition focus:border-[#46637f] lg:max-w-[320px]"
+                  className="w-full rounded-xl border border-[#e3e1ec] px-4 py-3 text-sm text-[#1b1f52] outline-none transition focus:border-[#1b1f52] lg:max-w-[320px]"
                 />
               </div>
 
               <div className="grid gap-3 lg:grid-cols-2">
                 {filteredStaffUsers.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-[#d8e0e7] px-4 py-8 text-center text-sm text-[#5f6b76] lg:col-span-2">
+                  <div className="rounded-xl border border-dashed border-[#e3e1ec] px-4 py-8 text-center text-sm text-[#5a5c7d] lg:col-span-2">
                     No staff members found.
                   </div>
                 ) : (
@@ -378,16 +378,16 @@ function Teams() {
                         onClick={() => toggleMember(user._id)}
                         className={`rounded-xl border p-4 text-left transition ${
                           selected
-                            ? "border-[#46637f] bg-[#eef3f6]"
-                            : "border-[#d8e0e7] bg-white hover:bg-[#f8fafc]"
+                            ? "border-[#1b1f52] bg-[#fdeef3]"
+                            : "border-[#e3e1ec] bg-white hover:bg-[#f8fafc]"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <p className="font-semibold text-[#1f2937]">
+                            <p className="font-semibold text-[#1b1f52]">
                               {user.name}
                             </p>
-                            <p className="mt-1 text-sm text-[#5f6b76]">
+                            <p className="mt-1 text-sm text-[#5a5c7d]">
                               {user.email}
                             </p>
                           </div>
@@ -395,8 +395,8 @@ function Teams() {
                           <span
                             className={`rounded-full px-3 py-1 text-xs font-semibold ${
                               selected
-                                ? "bg-[#46637f] text-white"
-                                : "bg-[#eef3f6] text-[#46637f]"
+                                ? "bg-[#1b1f52] text-white"
+                                : "bg-[#fdeef3] text-[#1b1f52]"
                             }`}
                           >
                             {selected ? "Selected" : "Select"}
@@ -412,62 +412,62 @@ function Teams() {
 
           {/* {currentStep === 2 && (
             <div className="space-y-5">
-              <div className="rounded-2xl border border-[#d8e0e7] bg-[#f8fafc] p-5">
-                <h3 className="text-lg font-semibold text-[#1f2937]">
+              <div className="rounded-2xl border border-[#e3e1ec] bg-[#f8fafc] p-5">
+                <h3 className="text-lg font-semibold text-[#1b1f52]">
                   Review Team Details
                 </h3>
 
                 <div className="mt-4 grid gap-4 lg:grid-cols-2">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#5f6b76]">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#5a5c7d]">
                       Team Name
                     </p>
-                    <p className="mt-1 text-sm text-[#1f2937]">
+                    <p className="mt-1 text-sm text-[#1b1f52]">
                       {form.name || "-"}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#5f6b76]">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#5a5c7d]">
                       Status
                     </p>
-                    <p className="mt-1 text-sm capitalize text-[#1f2937]">
+                    <p className="mt-1 text-sm capitalize text-[#1b1f52]">
                       {form.status || "-"}
                     </p>
                   </div>
 
                   <div className="lg:col-span-2">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-[#5f6b76]">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[#5a5c7d]">
                       Description
                     </p>
-                    <p className="mt-1 text-sm text-[#1f2937]">
+                    <p className="mt-1 text-sm text-[#1b1f52]">
                       {form.description || "-"}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#d8e0e7] bg-white p-5">
+              <div className="rounded-2xl border border-[#e3e1ec] bg-white p-5">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-base font-semibold text-[#1f2937]">
+                  <h4 className="text-base font-semibold text-[#1b1f52]">
                     Selected Staff Members
                   </h4>
-                  <span className="text-sm text-[#5f6b76]">
+                  <span className="text-sm text-[#5a5c7d]">
                     {selectedMembers.length} selected
                   </span>
                 </div>
 
                 <div className="mt-4 space-y-3">
                   {selectedMembers.length === 0 ? (
-                    <p className="text-sm text-[#5f6b76]">No staff selected.</p>
+                    <p className="text-sm text-[#5a5c7d]">No staff selected.</p>
                   ) : (
                     selectedMembers.map((member) => (
                       <div
                         key={member._id}
-                        className="rounded-xl border border-[#d8e0e7] px-4 py-3"
+                        className="rounded-xl border border-[#e3e1ec] px-4 py-3"
                       >
-                        <p className="font-medium text-[#1f2937]">{member.name}</p>
-                        <p className="text-sm text-[#5f6b76]">{member.email}</p>
+                        <p className="font-medium text-[#1b1f52]">{member.name}</p>
+                        <p className="text-sm text-[#5a5c7d]">{member.email}</p>
                       </div>
                     ))
                   )}
@@ -476,12 +476,12 @@ function Teams() {
             </div>
           )} */}
 
-          <div className="mt-8 flex flex-col gap-3 border-t border-[#eef3f6] pt-5 sm:flex-row sm:justify-between">
+          <div className="mt-8 flex flex-col gap-3 border-t border-[#fdeef3] pt-5 sm:flex-row sm:justify-between">
             <button
               type="button"
               onClick={handleBack}
               disabled={currentStep === 0}
-              className="rounded-xl border border-[#d8e0e7] px-5 py-3 text-sm font-medium text-[#1f2937] transition hover:bg-[#f5f8fa] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl border border-[#e3e1ec] px-5 py-3 text-sm font-medium text-[#1b1f52] transition hover:bg-[#f8f7fb] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Back
             </button>
@@ -491,7 +491,7 @@ function Teams() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="rounded-xl bg-[#46637f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#395269]"
+                  className="rounded-xl bg-[#1b1f52] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#343a80]"
                 >
                   Save
                 </button>
@@ -499,7 +499,7 @@ function Teams() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-[#46637f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#395269] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="rounded-xl bg-[#1b1f52] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#343a80] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving ? "Saving..." : form.id ? "Update Team" : "Create Team"}
                 </button>
@@ -509,11 +509,11 @@ function Teams() {
         </form>
       </div>
 
-      <div className="rounded-2xl border border-[#d8e0e7] bg-white shadow-sm">
-        <div className="flex flex-col gap-3 border-b border-[#d8e0e7] px-6 py-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="rounded-2xl border border-[#e3e1ec] bg-white shadow-sm">
+        <div className="flex flex-col gap-3 border-b border-[#e3e1ec] px-6 py-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-[#1f2937]">Team List</h3>
-            <p className="mt-1 text-sm text-[#5f6b76]">
+            <h3 className="text-lg font-semibold text-[#1b1f52]">Team List</h3>
+            <p className="mt-1 text-sm text-[#5a5c7d]">
               All created teams are shown separately below.
             </p>
           </div>
@@ -523,38 +523,38 @@ function Teams() {
             placeholder="Search teams"
             value={teamSearch}
             onChange={(e) => setTeamSearch(e.target.value)}
-            className="w-full rounded-xl border border-[#d8e0e7] px-4 py-3 text-sm text-[#1f2937] outline-none transition focus:border-[#46637f] lg:max-w-[300px]"
+            className="w-full rounded-xl border border-[#e3e1ec] px-4 py-3 text-sm text-[#1b1f52] outline-none transition focus:border-[#1b1f52] lg:max-w-[300px]"
           />
         </div>
 
         <div className="grid gap-4 p-6 lg:grid-cols-2">
           {filteredTeams.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#d8e0e7] px-4 py-8 text-center text-sm text-[#5f6b76] lg:col-span-2">
+            <div className="rounded-xl border border-dashed border-[#e3e1ec] px-4 py-8 text-center text-sm text-[#5a5c7d] lg:col-span-2">
               No teams found.
             </div>
           ) : (
             filteredTeams.map((team) => (
               <div
                 key={team._id}
-                className="rounded-2xl border border-[#d8e0e7] bg-[#fcfdff] p-5"
+                className="rounded-2xl border border-[#e3e1ec] bg-[#fcfdff] p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h4 className="text-lg font-semibold text-[#1f2937]">
+                    <h4 className="text-lg font-semibold text-[#1b1f52]">
                       {team.name}
                     </h4>
-                    <p className="mt-1 text-sm text-[#5f6b76]">
+                    <p className="mt-1 text-sm text-[#5a5c7d]">
                       {team.description || "No description"}
                     </p>
                   </div>
 
-                  <span className="rounded-full bg-[#eef3f6] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#46637f]">
+                  <span className="rounded-full bg-[#fdeef3] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#1b1f52]">
                     {team.status}
                   </span>
                 </div>
 
                 <div className="mt-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#5f6b76]">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#5a5c7d]">
                     Members
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -562,13 +562,13 @@ function Teams() {
                       team.members.map((member) => (
                         <span
                           key={member._id}
-                          className="rounded-full border border-[#d8e0e7] bg-white px-3 py-1 text-xs font-medium text-[#1f2937]"
+                          className="rounded-full border border-[#e3e1ec] bg-white px-3 py-1 text-xs font-medium text-[#1b1f52]"
                         >
                           {member.name}
                         </span>
                       ))
                     ) : (
-                      <span className="text-sm text-[#5f6b76]">
+                      <span className="text-sm text-[#5a5c7d]">
                         No members assigned
                       </span>
                     )}
@@ -579,7 +579,7 @@ function Teams() {
                   <button
                     type="button"
                     onClick={() => handleEdit(team)}
-                    className="rounded-xl border border-[#d8e0e7] px-4 py-2 text-sm font-medium text-[#1f2937] transition hover:bg-[#f5f8fa]"
+                    className="rounded-xl border border-[#e3e1ec] px-4 py-2 text-sm font-medium text-[#1b1f52] transition hover:bg-[#f8f7fb]"
                   >
                     Edit
                   </button>

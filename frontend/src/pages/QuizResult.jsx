@@ -40,7 +40,7 @@ function QuizResult() {
 
   if (loading) {
     return (
-      <section className="bg-white pt-32 pb-14 sm:pt-36">
+      <section className="bg-white pt-10 pb-14 sm:pt-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm text-slate-500">Loading result...</p>
         </div>
@@ -50,7 +50,7 @@ function QuizResult() {
 
   if (error || !attempt) {
     return (
-      <section className="bg-white pt-32 pb-14 sm:pt-36">
+      <section className="bg-white pt-10 pb-14 sm:pt-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
             {error || "Result not found"}
@@ -61,20 +61,20 @@ function QuizResult() {
   }
 
   return (
-    <section className="bg-white pt-32 pb-14 sm:pt-36">
+    <section className="bg-white pt-10 pb-14 sm:pt-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[24px] border border-slate-200 bg-white p-6 sm:p-8">
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-500">
             {attempt.status === "time_up" ? "Time Up" : "Submitted"}
           </span>
 
-          <h1 className="mt-4 text-3xl font-bold text-slate-900">
+          <h1 className="mt-4 text-3xl font-semibold text-slate-900">
             {attempt.quiz?.title}
           </h1>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Score
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -83,7 +83,7 @@ function QuizResult() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Percentage
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -92,7 +92,7 @@ function QuizResult() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Correct
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -101,7 +101,7 @@ function QuizResult() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Wrong
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -110,7 +110,7 @@ function QuizResult() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Unanswered
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -119,7 +119,7 @@ function QuizResult() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Answered
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -128,7 +128,7 @@ function QuizResult() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              <p className="text-sm font-medium text-slate-400">
                 Time Spent
               </p>
               <p className="mt-2 text-base font-semibold text-slate-900">
@@ -137,15 +137,15 @@ function QuizResult() {
             </div>
           </div>
 
-          <div className="mt-8 rounded-[24px] border border-slate-200 bg-slate-50 p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+          <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+            <p className="text-sm font-medium text-slate-400">
               Assigned Coupon
             </p>
 
             {attempt.assignedCoupon ? (
               <div className="mt-3">
                 <div className="flex flex-wrap items-center gap-3">
-                  <h2 className="text-xl font-bold text-slate-900">
+                  <h2 className="text-xl font-semibold text-slate-900">
                     {attempt.assignedCoupon.title}
                   </h2>
                   <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
